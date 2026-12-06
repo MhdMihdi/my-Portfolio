@@ -34,14 +34,11 @@ class _WorkExperienceCardState extends State<WorkExperienceCard> {
         decoration: BoxDecoration(
           gradient: grayBack,
           borderRadius: BorderRadius.circular(14),
-          boxShadow: isHover
-              ? [primaryColorShadow]
-              : [blackColorShadow],
+          boxShadow: isHover ? [primaryColorShadow] : [blackColorShadow],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             /// Position + Company
             Text(
               '${widget.experience.position} — ${widget.experience.company}',
@@ -62,7 +59,7 @@ class _WorkExperienceCardState extends State<WorkExperienceCard> {
 
             /// Responsibilities
             ...widget.experience.responsibilities.map(
-                  (item) => Padding(
+              (item) => Padding(
                 padding: EdgeInsets.only(bottom: 0.6.h),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,12 +85,12 @@ class _WorkExperienceCardState extends State<WorkExperienceCard> {
               children: widget.experience.technologies
                   .map(
                     (tech) => Chip(
-                  label: Text(
-                    tech,
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                ),
-              )
+                      label: Text(
+                        tech,
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  )
                   .toList(),
             ),
 
@@ -105,7 +102,7 @@ class _WorkExperienceCardState extends State<WorkExperienceCard> {
                 return Padding(
                   padding: EdgeInsets.only(right: 1.w),
                   child: TextButton.icon(
-                    onPressed: () => openURL(entry.value),
+                    onPressed: () => openURL(context, entry.value),
                     icon: storeIcon(entry.key),
                     label: Text(
                       entry.key,
@@ -115,7 +112,6 @@ class _WorkExperienceCardState extends State<WorkExperienceCard> {
                 );
               }).toList(),
             ),
-
           ],
         ),
       ),

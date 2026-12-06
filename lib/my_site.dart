@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/core/configs/configs.dart';
-import 'package:my_portfolio/core/configs/connection/bloc/connected_cubit.dart';
-import 'package:my_portfolio/core/configs/connection/network_check.dart';
+import 'package:my_portfolio/app/sections/main/main_section.dart';
 import 'package:my_portfolio/core/providers/drawer_provider.dart';
 import 'package:my_portfolio/core/providers/scroll_provider.dart';
 import 'package:my_portfolio/core/theme/cubit/theme_cubit.dart';
@@ -17,7 +16,6 @@ class MySite extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
-        BlocProvider<ConnectedCubit>(create: (context) => ConnectedCubit()..checkInitialConnection()),
       ],
       child: MultiProvider(
         providers: [
@@ -29,9 +27,9 @@ class MySite extends StatelessWidget {
             return MaterialApp(
               debugShowCheckedModeBanner: false,
               title: 'mohammad website',
-              theme: AppTheme.themeData(state.isDarkThemeOn, context),
+              theme: AppTheme.themeData(state.isLightThemeOn),
               initialRoute: "/main",
-              routes: {"/main": (context) => const NChecking()},
+              routes: {"/main": (context) => const MainPage()},
             );
           });
         }),

@@ -43,7 +43,7 @@ class ContactDesktop extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      flex:3,
+                      flex: 3,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -70,7 +70,7 @@ class ContactDesktop extends StatelessWidget {
                     ),
                     Expanded(
                       child: InkWell(
-                        onTap: () => openURL(whatsapp),
+                        onTap: () => openURL(context, whatsapp),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               vertical: 5, horizontal: 20),
@@ -94,7 +94,8 @@ class ContactDesktop extends StatelessWidget {
                     ),
                   ],
                 ),
-                Container(color: Colors.white.withValues(alpha: 0.2), height: 1),
+                Container(
+                    color: Colors.white.withValues(alpha: 0.2), height: 1),
                 Space.y(2.w)!,
                 Wrap(
                     alignment: WrapAlignment.center,
@@ -107,7 +108,7 @@ class ContactDesktop extends StatelessWidget {
                                 e.value.icon,
                                 color: theme.textColor,
                               ),
-                              onPressed: () => openURL(e.value.url),
+                              onPressed: () => openURL(context, e.value.url),
                               highlightColor: Colors.white54,
                               iconSize: 50,
                             ))

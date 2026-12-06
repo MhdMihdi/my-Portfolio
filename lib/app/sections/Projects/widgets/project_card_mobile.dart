@@ -32,9 +32,9 @@ class ProjectCardState extends State<ProjectCardMobile> {
       hoverColor: Colors.transparent,
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      onTap: () => widget.project.links != null
-          ? openURL(widget.project.links!)
-          : null,
+      onTap: widget.project.links == null
+          ? null
+          : () => openURL(context, widget.project.links!),
       onHover: (hovering) {
         if (isDesktop) {
           setState(() => isHover = hovering);
@@ -45,12 +45,10 @@ class ProjectCardState extends State<ProjectCardMobile> {
         width: isDesktop ? 30.w : 85.w,
         height: isDesktop ? 36.h : 42.h,
         decoration: BoxDecoration(
-          gradient: hoverEffect
-              ? pinkpurple
-              : (isTouchDevice ? grayBack : grayBack),
+          gradient:
+              hoverEffect ? pinkpurple : (isTouchDevice ? grayBack : grayBack),
           borderRadius: BorderRadius.circular(16),
-          boxShadow:
-          hoverEffect ? [primaryColorShadow] : [blackColorShadow],
+          boxShadow: hoverEffect ? [primaryColorShadow] : [blackColorShadow],
         ),
         child: Stack(
           fit: StackFit.expand,
@@ -67,9 +65,9 @@ class ProjectCardState extends State<ProjectCardMobile> {
                     fit: BoxFit.fill,
                     colorFilter: isTouchDevice
                         ? ColorFilter.mode(
-                      Colors.black.withValues(alpha: 0.45),
-                      BlendMode.darken,
-                    )
+                            Colors.black.withValues(alpha: 0.45),
+                            BlendMode.darken,
+                          )
                         : null,
                   ),
                 ),

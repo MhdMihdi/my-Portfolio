@@ -22,15 +22,13 @@ class _MobileDrawer extends StatelessWidget {
                   const Divider(),
                   ListTile(
                     leading: Icon(
-                      state.isDarkThemeOn
-                          ? Icons.dark_mode
-                          : Icons.light_mode,
+                      state.isLightThemeOn ? Icons.dark_mode : Icons.light_mode,
                       // color: theme.textColor,
                     ),
                     title:
-                        Text(state.isDarkThemeOn ? "Light Mode" : "Dark Mode"),
+                        Text(state.isLightThemeOn ? "Light Mode" : "Dark Mode"),
                     trailing: Switch(
-                      value: state.isDarkThemeOn,
+                      value: state.isLightThemeOn,
                       activeThumbColor: theme.primaryColor,
                       inactiveTrackColor: Colors.grey,
                       onChanged: (newValue) {
@@ -66,7 +64,7 @@ class _MobileDrawer extends StatelessWidget {
                   ColorChageButton(
                     text: 'RESUME',
                     onTap: () {
-                      openURL(resume);
+                      openURL(context, resume);
                     },
                   ),
                 ],

@@ -30,11 +30,11 @@ class _NavbarDesktopState extends State<_NavbarDesktop> {
             // Space.x!,
             InkWell(
                 onTap: () {
-                  context.read<ThemeCubit>().updateTheme(!state.isDarkThemeOn);
+                  context.read<ThemeCubit>().updateTheme(!state.isLightThemeOn);
                 },
                 child: Icon(
-                  state.isDarkThemeOn ? Icons.dark_mode : Icons.light_mode,
-                  color: state.isDarkThemeOn ? Colors.black : Colors.white,
+                  state.isLightThemeOn ? Icons.dark_mode : Icons.light_mode,
+                  color: state.isLightThemeOn ? Colors.black : Colors.white,
                 )),
             // Space.x!,
           ],

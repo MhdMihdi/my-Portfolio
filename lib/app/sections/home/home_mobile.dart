@@ -8,7 +8,7 @@ import 'package:my_portfolio/changes/strings.dart';
 import 'package:my_portfolio/core/configs/configs.dart';
 import 'package:my_portfolio/core/res/responsive_size.dart';
 import 'package:sizer/sizer.dart';
-import 'package:universal_html/html.dart' as html;
+import 'package:my_portfolio/core/util/constants.dart';
 
 import 'widgets/animation_text.dart';
 
@@ -68,9 +68,7 @@ class HomeMobile extends StatelessWidget {
             children: [
               ColorChageButton(
                 text: 'download cv',
-                onTap: () {
-                  html.window.open(resume, "pdf");
-                },
+                onTap: () => openURL(context, resume, windowName: 'pdf'),
               ),
               SizedBox(
                 width: size.width / 3,
@@ -103,7 +101,7 @@ class HomeMobile extends StatelessWidget {
                       image: const DecorationImage(
                         fit: BoxFit.cover,
                         alignment: Alignment.bottomLeft,
-                        image: AssetImage('assets/imgs/picture.png'),
+                        image: AssetImage('assets/imgs/picture.webp'),
                       ),
                     ),
                   ),

@@ -10,7 +10,7 @@ import 'package:my_portfolio/core/animations/entrance_fader.dart';
 import 'package:my_portfolio/core/configs/configs.dart';
 import 'package:my_portfolio/core/res/responsive_size.dart';
 import 'package:sizer/sizer.dart';
-import 'package:universal_html/html.dart' as html;
+import 'package:my_portfolio/core/util/constants.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -26,8 +26,7 @@ class HomeTab extends StatelessWidget {
           Positioned(
             right: 10.w,
             bottom: 0.w,
-            child: Expanded(
-                child: SizedBox(
+            child: SizedBox(
               width: size.width / 4,
               height: size.width / 4,
               child: CustomOutline(
@@ -58,12 +57,12 @@ class HomeTab extends StatelessWidget {
                     image: const DecorationImage(
                       fit: BoxFit.cover,
                       alignment: Alignment.bottomLeft,
-                      image: AssetImage('assets/imgs/picture.png'),
+                      image: AssetImage('assets/imgs/picture.webp'),
                     ),
                   ),
                 ),
               ),
-            )),
+            ),
           ),
           Padding(
             padding: EdgeInsets.only(left: 10.w, top: 10.h),
@@ -129,9 +128,7 @@ class HomeTab extends StatelessWidget {
                 Space.y(2.w)!,
                 ColorChageButton(
                   text: 'download cv',
-                  onTap: () {
-                    html.window.open(resume, "pdf");
-                  },
+                  onTap: () => openURL(context, resume, windowName: 'pdf'),
                 ),
               ],
             ),

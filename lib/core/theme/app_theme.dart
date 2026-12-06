@@ -3,28 +3,23 @@ import 'package:my_portfolio/core/color/colors.dart';
 import 'package:flutter/scheduler.dart';
 
 class AppTheme {
-  static ThemeData themeData(bool isDarkTheme, BuildContext context) {
-    return isDarkTheme ? ThemeColors.lightTheme : ThemeColors.darkTheme;
+  static ThemeData themeData(bool isLightThemeOn) {
+    return isLightThemeOn ? ThemeColors.lightTheme : ThemeColors.darkTheme;
   }
 }
 
 class ThemeColors {
   const ThemeColors._();
   static final lightTheme = ThemeData(
-      brightness: Brightness.light,
-      fontFamily: 'Poppins',
-      primaryColor: primaryColor,
-      scaffoldBackgroundColor: lightBackgroundColor,
-      visualDensity: VisualDensity.adaptivePlatformDensity,
-      appBarTheme: AppBarTheme(
-        backgroundColor: lightBackgroundColor,
-      ),
-      textTheme: TextTheme(
-          labelLarge: TextStyle(
-              color: lightTextColor
-          )
-      ),
-
+    brightness: Brightness.light,
+    fontFamily: 'Poppins',
+    primaryColor: primaryColor,
+    scaffoldBackgroundColor: lightBackgroundColor,
+    visualDensity: VisualDensity.adaptivePlatformDensity,
+    appBarTheme: AppBarTheme(
+      backgroundColor: lightBackgroundColor,
+    ),
+    textTheme: TextTheme(labelLarge: TextStyle(color: lightTextColor)),
   );
 
   static final darkTheme = ThemeData(
@@ -39,7 +34,6 @@ class ThemeColors {
     appBarTheme: AppBarTheme(
       backgroundColor: darkBackgroundColor,
     ),
-
   );
 
   static Brightness get currentSystemBrightness =>

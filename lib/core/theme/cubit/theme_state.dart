@@ -1,7 +1,7 @@
 part of 'theme_cubit.dart';
 
 class ThemeState {
-  final bool isDarkThemeOn;
+  final bool isLightThemeOn;
 
-  ThemeState({required this.isDarkThemeOn});
+  ThemeState({required this.isLightThemeOn});
 }

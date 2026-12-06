@@ -29,7 +29,6 @@ class WorkExperienceCardMobile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           /// Position + Company
           Text(
             '${experience.position} — ${experience.company}',
@@ -50,7 +49,7 @@ class WorkExperienceCardMobile extends StatelessWidget {
 
           /// Responsibilities
           ...experience.responsibilities.map(
-                (item) => Padding(
+            (item) => Padding(
               padding: EdgeInsets.only(bottom: 0.6.h),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,20 +75,20 @@ class WorkExperienceCardMobile extends StatelessWidget {
             children: experience.technologies
                 .map(
                   (tech) => Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: primaryColor.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  tech,
-                  style: const TextStyle(fontSize: 11),
-                ),
-              ),
-            )
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: primaryColor.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      tech,
+                      style: const TextStyle(fontSize: 11),
+                    ),
+                  ),
+                )
                 .toList(),
           ),
 
@@ -102,7 +101,7 @@ class WorkExperienceCardMobile extends StatelessWidget {
                 return Padding(
                   padding: EdgeInsets.only(right: 1.w),
                   child: TextButton.icon(
-                    onPressed: () => openURL(entry.value),
+                    onPressed: () => openURL(context, entry.value),
                     icon: storeIcon(entry.key),
                     label: Text(
                       entry.key,

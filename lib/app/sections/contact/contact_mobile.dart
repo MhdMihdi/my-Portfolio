@@ -26,7 +26,7 @@ class ContactMobileTab extends StatelessWidget {
           Space.y(2.w)!,
           const CustomSectionSubHeading(
             text:
-            "If you want to avail my services you can contact me at the links below.",
+                "If you want to avail my services you can contact me at the links below.",
           ),
           Space.y(5.w)!,
 
@@ -68,7 +68,7 @@ class ContactMobileTab extends StatelessWidget {
 
                 // زر Get Started
                 InkWell(
-                  onTap: () => openURL(whatsapp),
+                  onTap: () => openURL(context, whatsapp),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                         vertical: 10, horizontal: 30),
@@ -88,7 +88,8 @@ class ContactMobileTab extends StatelessWidget {
                 ),
 
                 Space.y(5.w)!,
-                Container(color: Colors.white.withValues(alpha: 0.2), height: 1),
+                Container(
+                    color: Colors.white.withValues(alpha: 0.2), height: 1),
                 Space.y(5.w)!,
 
                 // أيقونات التواصل
@@ -100,14 +101,14 @@ class ContactMobileTab extends StatelessWidget {
                       .asMap()
                       .entries
                       .map((e) => IconButton(
-                    icon: Icon(
-                      e.value.icon,
-                      color: theme.textColor,
-                    ),
-                    onPressed: () => openURL(e.value.url),
-                    highlightColor: Colors.white54,
-                    iconSize: 35,
-                  ))
+                            icon: Icon(
+                              e.value.icon,
+                              color: theme.textColor,
+                            ),
+                            onPressed: () => openURL(context, e.value.url),
+                            highlightColor: Colors.white54,
+                            iconSize: 35,
+                          ))
                       .toList(),
                 ),
               ],

@@ -2,7 +2,7 @@ import 'package:my_portfolio/app/sections/home/widgets/animation_text.dart';
 import 'package:my_portfolio/app/widgets/custom_outline.dart';
 import 'package:my_portfolio/core/res/responsive_size.dart';
 import 'package:sizer/sizer.dart';
-import 'package:universal_html/html.dart' as html;
+import 'package:my_portfolio/core/util/constants.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/widgets/color_chage_btn.dart';
@@ -92,9 +92,7 @@ class HomeDesktop extends StatelessWidget {
                   Expanded(
                     child: ColorChageButton(
                       text: 'download cv',
-                      onTap: () {
-                        html.window.open(resume, "pdf");
-                      },
+                      onTap: () => openURL(context, resume, windowName: 'pdf'),
                     ),
                   ),
                 ],
@@ -132,7 +130,7 @@ class HomeDesktop extends StatelessWidget {
                     image: const DecorationImage(
                       fit: BoxFit.cover,
                       alignment: Alignment.bottomLeft,
-                      image: AssetImage('assets/imgs/picture.png'),
+                      image: AssetImage('assets/imgs/picture.webp'),
                     ),
                   ),
                 ),
